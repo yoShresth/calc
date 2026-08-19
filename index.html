@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f2f2f2;
+            background: black;
+        }
+
+        .calculator {
+            width: 520px;
+            padding: 25px;
+            background: black;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border-color: white;
+            border-style: solid;
+            color:white;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            /* background: #007bff; */
+            color: white;
+            border-color: white;
+            color: black;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .clear {
+            grid-column: span 2;
+            background: #dc3545;
+        }
+
+        .clear:hover {
+            background: #a71d2a;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>My Calculator</h2>
+
+        <input type="number" id="num1" placeholder="Enter first number">
+        <input type="number" id="num2" placeholder="Enter second number">
+
+        <div class="buttons">
+            <button onclick="add()">Addition (+)</button>
+            <button onclick="subtract()">Subtraction (-)</button>
+
+            <button onclick="increment()">Increment (+1)</button>
+            <button onclick="decrement()">Decrement (-1)</button>
+
+            <button class="clear" onclick="clearCalculator()">Clear</button>
+        </div>
+
+        <div id="result">Result: 0</div>
+
+    </div>
+
+    <script>
+
+        function add() {
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+
+            let result = num1 + num2;
+
+            document.getElementById("result").innerText =
+                "Result: " + result;
+        }
+
+        function subtract() {
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+
+            let result = num1 - num2;
+
+            document.getElementById("result").innerText =
+                "Result: " + result;
+        }
+
+        function increment() {
+            let num1 = Number(document.getElementById("num1").value);
+
+            num1++;
+
+            document.getElementById("num1").value = num1;
+
+            document.getElementById("result").innerText =
+                "Result: " + num1;
+        }
+
+        function decrement() {
+            let num1 = Number(document.getElementById("num1").value);
+
+            num1--;
+
+            document.getElementById("num1").value = num1;
+
+            document.getElementById("result").innerText =
+                "Result: " + num1;
+        }
+
+        function clearCalculator() {
+            document.getElementById("num1").value = "";
+            document.getElementById("num2").value = "";
+
+            document.getElementById("result").innerText =
+                "Result: 0";
+        }
+
+    </script>
+
+</body>
+</html>
